@@ -1,5 +1,5 @@
-class Paquete {
-  const destino
+object paquete {
+  var destino = matrix
   var pago = false
   
   method precio() = destino.precio()
@@ -11,9 +11,13 @@ class Paquete {
   method estaPago() = pago
 
   method puedeSerEntregadoPor(persona) {
-    return self.estaPago() and destino.dejaPasar(persona)
+    return self.estaPago() && destino.dejaPasar(persona)
+  }
+  method destino(_destino){
+    destino = _destino
   }
 }
+
 object brooklyn {
   method precio() = 150
   method dejaPasar(persona) = persona.peso() <= 1000
@@ -43,6 +47,8 @@ class saraConnor {
   method peso() = pesoPropio + vehiculo.peso()
   method puedeLlamar() = false
 }
+
+
 object moto {
   method peso() = 100
 }
